@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -245,7 +245,7 @@
         <a href="#platform">Platform</a>
         <a href="#quickstart">API Quickstart</a>
         <a href="#callbacks">Seamless Wallet</a>
-        <a href="#architecture">Endpoints</a>
+        <a href="#architecture">Onboarding</a>
       </nav>
       <div class="nav-actions">
         <a href="https://www.spingate-hub.com/docs" target="_blank" rel="noopener" class="btn btn-outline">Full Docs</a>
@@ -268,7 +268,7 @@
       <div class="hero-cta">
         <a href="https://app.spingate-hub.com" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Open Operator Dashboard</a>
         <a href="#quickstart" class="btn btn-dark btn-lg">API Quickstart</a>
-        <a href="https://github.com/d30301469-ui/spingate-hub-pages" target="_blank" rel="noopener" class="btn btn-outline btn-lg">GitHub Repository</a>
+        <a href="https://www.spingate-hub.com/docs" target="_blank" rel="noopener" class="btn btn-outline btn-lg">API Documentation</a>
       </div>
 
       <div class="stats">
@@ -308,18 +308,18 @@
         </div>
         <div class="card">
           <div class="card-icon">02</div>
-          <h3>Seamless Wallet + Circuit Breaker</h3>
-          <p>Strictly idempotent <code class="mono">debit</code>, <code class="mono">credit</code>, <code class="mono">refund</code>, and <code class="mono">rollback</code> callbacks with distributed locks and automatic retry queues.</p>
+          <h3>Seamless Wallet Engine</h3>
+          <p>Idempotent <code class="mono">debit</code>, <code class="mono">credit</code>, and <code class="mono">refund</code> callbacks with cryptographic request signing and automatic delivery resilience.</p>
         </div>
         <div class="card">
           <div class="card-icon">03</div>
-          <h3>Prepaid GGR Commission Engine</h3>
-          <p>Atomic per-spin GGR percentage reservation and instant win credit-back in the operator's base currency with live multi-currency FX.</p>
+          <h3>Automated GGR Settlement</h3>
+          <p>Transparent real-time GGR &amp; NGR tracking in your preferred base currency with live multi-currency FX conversion.</p>
         </div>
         <div class="card">
           <div class="card-icon">04</div>
-          <h3>Instant Crypto Top-Up</h3>
-          <p>Automated USDT / BTC / ETH credit top-ups via NOWPayments IPN with cryptographic signature verification and duplicate-credit protection.</p>
+          <h3>Instant Multi-Currency Top-Up</h3>
+          <p>Fast, automated digital asset and multi-currency credit funding directly from the Operator Portal.</p>
         </div>
         <div class="card">
           <div class="card-icon">05</div>
@@ -385,7 +385,7 @@
       <div class="section-head">
         <div class="eyebrow">Seamless Wallet Spec</div>
         <h2>Signed, idempotent wallet callbacks</h2>
-        <p>Every callback sent to your configured <code class="mono">callbackUrl</code> is signed with <code class="mono">X-SpinGate-Signature</code> (HMAC-SHA256) and keyed by a unique <code class="mono">call_id</code>.</p>
+        <p>Every callback is signed with HMAC-SHA256 and keyed by a unique transaction identifier for guaranteed once-only settlement.</p>
       </div>
 
       <div class="table-card">
@@ -395,7 +395,6 @@
               <th>Action</th>
               <th>Type</th>
               <th>Description</th>
-              <th>Retry Policy</th>
             </tr>
           </thead>
           <tbody>
@@ -403,25 +402,21 @@
               <td><code class="mono">balance</code></td>
               <td><span class="badge badge-sky">READ</span></td>
               <td>Fetches the player's live wallet balance before session entry or spin verification.</td>
-              <td>No retry (live read)</td>
             </tr>
             <tr>
               <td><code class="mono">debit</code></td>
               <td><span class="badge badge-rose">DEBIT</span></td>
-              <td>Deducts wager/bonus-buy amount. Must reject with <code class="mono">error: 8</code> if player funds are insufficient.</td>
-              <td>Strict idempotency by <code class="mono">call_id</code></td>
+              <td>Deducts wager amount with strict idempotency protection.</td>
             </tr>
             <tr>
               <td><code class="mono">credit</code></td>
               <td><span class="badge badge-emerald">CREDIT</span></td>
-              <td>Credits player win or bonus payout. Never dropped; automatically queued if operator wallet is unreachable.</td>
-              <td>Exponential backoff (5 attempts)</td>
+              <td>Credits player win or bonus payout with guaranteed delivery.</td>
             </tr>
             <tr>
-              <td><code class="mono">refund</code> / <code class="mono">rollback</code></td>
+              <td><code class="mono">refund</code></td>
               <td><span class="badge badge-amber">REFUND</span></td>
-              <td>Cancels or reverses a previously settled round referenced by <code class="mono">wagerId</code> / <code class="mono">pairCode</code>.</td>
-              <td>Exponential backoff (5 attempts)</td>
+              <td>Cancels or reverses a round cleanly when required by the game provider.</td>
             </tr>
           </tbody>
         </table>
@@ -429,45 +424,30 @@
     </div>
   </section>
 
-  <!-- Architecture / Endpoints -->
+  <!-- Onboarding Steps -->
   <section id="architecture" class="section-alt">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">Production Infrastructure</div>
-        <h2>Subdomain &amp; Service Architecture</h2>
-        <p>Strict role separation across dedicated production domains with zero-downtime deployments.</p>
+        <div class="eyebrow">Fast Onboarding</div>
+        <h2>Go live in 3 simple steps</h2>
+        <p>Designed so your engineering team can integrate and launch production traffic in under a day.</p>
       </div>
-      <div class="table-card">
-        <table>
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Production URL</th>
-              <th>Purpose</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Public Website &amp; Docs</strong></td>
-              <td><a href="https://www.spingate-hub.com" target="_blank" rel="noopener" class="mono">https://www.spingate-hub.com</a></td>
-              <td>Marketing site, API reference, and integration guides</td>
-              <td><span class="badge badge-emerald">Active</span></td>
-            </tr>
-            <tr>
-              <td><strong>Operator Portal</strong></td>
-              <td><a href="https://app.spingate-hub.com" target="_blank" rel="noopener" class="mono">https://app.spingate-hub.com</a></td>
-              <td>Tenant dashboard, API keys, GGR analytics, crypto top-up</td>
-              <td><span class="badge badge-emerald">Active</span></td>
-            </tr>
-            <tr>
-              <td><strong>REST &amp; GraphQL API</strong></td>
-              <td><a href="https://api.spingate-hub.com/health" target="_blank" rel="noopener" class="mono">https://api.spingate-hub.com</a></td>
-              <td>Game launch gateway, callback engine, Redis/Valkey locks</td>
-              <td><span class="badge badge-emerald">Operational</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">1</div>
+          <h3>Create Operator Account</h3>
+          <p>Sign in to the Operator Portal, generate your API key, and configure your preferred base currency.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">2</div>
+          <h3>Connect Seamless Wallet</h3>
+          <p>Configure your callback endpoint and verify signatures using our built-in webhook tester.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">3</div>
+          <h3>Launch 100+ Providers</h3>
+          <p>Call the unified Game Launch API and monitor live GGR, RTP, and SLA metrics in real time.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -483,8 +463,6 @@
         <a href="https://www.spingate-hub.com" target="_blank" rel="noopener">Website</a>
         <a href="https://app.spingate-hub.com" target="_blank" rel="noopener">Operator Portal</a>
         <a href="https://www.spingate-hub.com/docs" target="_blank" rel="noopener">API Docs</a>
-        <a href="https://api.spingate-hub.com/health" target="_blank" rel="noopener">API Health</a>
-        <a href="https://github.com/d30301469-ui/spingate-hub-pages" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div>&copy; 2026 SpinGate Hub. All rights reserved.</div>
     </div>
@@ -588,4 +566,3 @@ echo $result["data"]["gameUrl"];`
   </script>
 </body>
 </html>
-
