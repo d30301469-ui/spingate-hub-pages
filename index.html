@@ -1,0 +1,591 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpinGate Hub — B2B Casino Aggregator &amp; Seamless Wallet API</title>
+  <meta name="description" content="Enterprise B2B iGaming aggregator with unified Game Launch API, HMAC-SHA256 Seamless Wallet callbacks, prepaid GGR billing, and real-time SLA monitoring." />
+  <meta property="og:title" content="SpinGate Hub — B2B Casino Aggregator API" />
+  <meta property="og:description" content="One unified API for 100+ slot &amp; live casino providers, seamless wallet callbacks, and automated GGR commission settlement." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #fafafa;
+      --text: #09090b;
+      --text-muted: #52525b;
+      --text-soft: #71717a;
+      --border: #e4e4e7;
+      --brand: #facc15;
+      --brand-hover: #eab308;
+      --brand-dark: #ca8a04;
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #047857;
+      --emerald-border: #a7f3d0;
+      --sky-bg: #f0f9ff;
+      --sky-text: #0369a1;
+      --violet-bg: #f5f3ff;
+      --violet-text: #6d28d9;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --rose-bg: #fff1f2;
+      --rose-text: #be123c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--brand); color: #09090b;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px;
+      box-shadow: inset 0 0 0 1px rgba(9, 9, 11, 0.08);
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 500; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 38px; padding: 0 16px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--brand); color: #09090b; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-dark { background: #09090b; color: #ffffff; }
+    .btn-dark:hover { background: #27272a; }
+    .btn-outline { background: #ffffff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f4f4f5; border-color: #d4d4d8; }
+    .btn-lg { height: 44px; padding: 0 22px; font-size: 14px; border-radius: 10px; }
+
+    /* Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; border: 1px solid;
+    }
+    .pill-emerald { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .pill-dot { width: 7px; height: 7px; border-radius: 999px; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald-text); }
+    .badge-sky { background: var(--sky-bg); color: var(--sky-text); }
+    .badge-violet { background: var(--violet-bg); color: var(--violet-text); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose-text); }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 64px;
+      background:
+        radial-gradient(60% 50% at 50% 0%, rgba(250, 204, 21, 0.16), transparent 70%),
+        linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; text-align: center; }
+    .hero h1 {
+      margin-top: 20px;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800; line-height: 1.08; letter-spacing: -0.035em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #ca8a04, #eab308);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p {
+      margin: 18px auto 0; max-width: 620px;
+      font-size: 16.5px; color: var(--text-muted);
+    }
+    .hero-cta { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* Stats strip */
+    .stats {
+      margin-top: 48px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .stat-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 16px; text-align: left;
+    }
+    .stat-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .stat-label { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-alt { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 640px; margin-bottom: 36px; }
+    .eyebrow {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--brand-dark);
+    }
+    .section-head h2 {
+      margin-top: 6px; font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800; letter-spacing: -0.025em; line-height: 1.2;
+    }
+    .section-head p { margin-top: 10px; font-size: 15px; color: var(--text-muted); }
+
+    /* Feature grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { border-color: #d4d4d8; box-shadow: 0 8px 24px -12px rgba(9, 9, 11, 0.08); }
+    .card-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: #fef9c3; color: #a16207;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .card p { margin-top: 6px; font-size: 13.5px; color: var(--text-muted); }
+
+    /* Code playground */
+    .code-wrap {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 16px; align-items: start;
+    }
+    .code-box {
+      background: #09090b; color: #f4f4f5; border-radius: 14px;
+      border: 1px solid #27272a; overflow: hidden;
+    }
+    .code-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: #18181b; border-bottom: 1px solid #27272a;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 4px; }
+    .tab-btn {
+      background: transparent; color: #a1a1aa; border: none;
+      padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: var(--brand); color: #09090b; }
+    .tab-btn:not(.active):hover { color: #ffffff; background: #27272a; }
+    .copy-btn {
+      background: #27272a; color: #e4e4e7; border: 1px solid #3f3f46;
+      padding: 4px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #3f3f46; }
+    pre {
+      padding: 18px; font-size: 12.5px; line-height: 1.65;
+      overflow-x: auto; color: #e4e4e7;
+    }
+
+    /* Table */
+    .table-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px; }
+    th {
+      padding: 12px 16px; background: #fafafa; border-bottom: 1px solid var(--border);
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-soft);
+    }
+    td { padding: 13px 16px; border-bottom: 1px solid #f4f4f5; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0;
+      font-size: 13px; color: var(--text-soft);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .code-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">SG</span>
+        <span>SpinGate Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#platform">Platform</a>
+        <a href="#quickstart">API Quickstart</a>
+        <a href="#callbacks">Seamless Wallet</a>
+        <a href="#architecture">Endpoints</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://www.spingate-hub.com/docs" target="_blank" rel="noopener" class="btn btn-outline">Full Docs</a>
+        <a href="https://app.spingate-hub.com" target="_blank" rel="noopener" class="btn btn-primary">Operator Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="pill pill-emerald">
+        <span class="pill-dot"></span>
+        Production Gateway Live &middot; api.spingate-hub.com
+      </div>
+      <h1>One Unified API for <span>B2B Casino Aggregation</span></h1>
+      <p>
+        Launch 100+ slot and live casino providers through a single REST integration with HMAC-SHA256 Seamless Wallet callbacks, atomic prepaid GGR billing, and real-time SLA telemetry.
+      </p>
+      <div class="hero-cta">
+        <a href="https://app.spingate-hub.com" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Open Operator Dashboard</a>
+        <a href="#quickstart" class="btn btn-dark btn-lg">API Quickstart</a>
+        <a href="https://github.com/d30301469-ui/spingate-hub-pages" target="_blank" rel="noopener" class="btn btn-outline btn-lg">GitHub Repository</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-val">100+</div>
+          <div class="stat-label">Integrated Game Providers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">&lt;200ms</div>
+          <div class="stat-label">Callback Dispatch SLA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">HMAC-SHA256</div>
+          <div class="stat-label">Signed Wallet Callbacks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">Real-Time</div>
+          <div class="stat-label">Prepaid GGR Commission</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Capabilities -->
+  <section id="platform">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Platform Capabilities</div>
+        <h2>Built for high-throughput iGaming operators</h2>
+        <p>Everything required to launch, monitor, and settle multi-currency casino traffic without maintaining dozens of provider integrations.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Unified Game Launch API</h3>
+          <p>Single REST endpoint to launch real-money and demo sessions across Pragmatic, Evolution, Hacksaw, NetEnt, and 100+ studios.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Seamless Wallet + Circuit Breaker</h3>
+          <p>Strictly idempotent <code class="mono">debit</code>, <code class="mono">credit</code>, <code class="mono">refund</code>, and <code class="mono">rollback</code> callbacks with distributed locks and automatic retry queues.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Prepaid GGR Commission Engine</h3>
+          <p>Atomic per-spin GGR percentage reservation and instant win credit-back in the operator's base currency with live multi-currency FX.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">04</div>
+          <h3>Instant Crypto Top-Up</h3>
+          <p>Automated USDT / BTC / ETH credit top-ups via NOWPayments IPN with cryptographic signature verification and duplicate-credit protection.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">05</div>
+          <h3>Compliance &amp; Responsible Gaming</h3>
+          <p>Per-operator IP whitelisting, geo-blocking, player self-exclusion, daily/monthly spend limits, and provider kill-switches.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">06</div>
+          <h3>Real-Time Analytics &amp; Invoices</h3>
+          <p>Live GGR/NGR reporting, effective RTP monitoring, callback latency histograms, and printable B2B PDF invoices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Quickstart -->
+  <section id="quickstart" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Developer Quickstart</div>
+        <h2>Launch a game session in 1 request</h2>
+        <p>Authenticate with your <code class="mono">X-API-Key</code> header from the Operator Portal and receive an instant iframe/redirect game URL.</p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-box">
+          <div class="code-bar">
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" data-lang="curl">cURL</button>
+              <button class="tab-btn" data-lang="node">Node.js</button>
+              <button class="tab-btn" data-lang="python">Python</button>
+              <button class="tab-btn" data-lang="php">PHP</button>
+            </div>
+            <button class="copy-btn" id="copyBtn">Copy</button>
+          </div>
+          <pre id="codeDisplay"></pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-bar">
+            <span class="mono" style="font-size:12px;color:#a1a1aa;">200 OK &middot; Response</span>
+            <span class="badge badge-emerald">JSON</span>
+          </div>
+          <pre>{
+  "success": true,
+  "data": {
+    "gameUrl": "https://launch.provider.example/session?token=eyJ...",
+    "sessionId": "sg_sess_9f2a4c1b8e",
+    "provider": "pragmatic",
+    "gameCode": "vs20olympgate",
+    "currency": "TRY",
+    "isDemo": false
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seamless Wallet Callbacks -->
+  <section id="callbacks">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Seamless Wallet Spec</div>
+        <h2>Signed, idempotent wallet callbacks</h2>
+        <p>Every callback sent to your configured <code class="mono">callbackUrl</code> is signed with <code class="mono">X-SpinGate-Signature</code> (HMAC-SHA256) and keyed by a unique <code class="mono">call_id</code>.</p>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Type</th>
+              <th>Description</th>
+              <th>Retry Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="mono">balance</code></td>
+              <td><span class="badge badge-sky">READ</span></td>
+              <td>Fetches the player's live wallet balance before session entry or spin verification.</td>
+              <td>No retry (live read)</td>
+            </tr>
+            <tr>
+              <td><code class="mono">debit</code></td>
+              <td><span class="badge badge-rose">DEBIT</span></td>
+              <td>Deducts wager/bonus-buy amount. Must reject with <code class="mono">error: 8</code> if player funds are insufficient.</td>
+              <td>Strict idempotency by <code class="mono">call_id</code></td>
+            </tr>
+            <tr>
+              <td><code class="mono">credit</code></td>
+              <td><span class="badge badge-emerald">CREDIT</span></td>
+              <td>Credits player win or bonus payout. Never dropped; automatically queued if operator wallet is unreachable.</td>
+              <td>Exponential backoff (5 attempts)</td>
+            </tr>
+            <tr>
+              <td><code class="mono">refund</code> / <code class="mono">rollback</code></td>
+              <td><span class="badge badge-amber">REFUND</span></td>
+              <td>Cancels or reverses a previously settled round referenced by <code class="mono">wagerId</code> / <code class="mono">pairCode</code>.</td>
+              <td>Exponential backoff (5 attempts)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture / Endpoints -->
+  <section id="architecture" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Production Infrastructure</div>
+        <h2>Subdomain &amp; Service Architecture</h2>
+        <p>Strict role separation across dedicated production domains with zero-downtime deployments.</p>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Production URL</th>
+              <th>Purpose</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Public Website &amp; Docs</strong></td>
+              <td><a href="https://www.spingate-hub.com" target="_blank" rel="noopener" class="mono">https://www.spingate-hub.com</a></td>
+              <td>Marketing site, API reference, and integration guides</td>
+              <td><span class="badge badge-emerald">Active</span></td>
+            </tr>
+            <tr>
+              <td><strong>Operator Portal</strong></td>
+              <td><a href="https://app.spingate-hub.com" target="_blank" rel="noopener" class="mono">https://app.spingate-hub.com</a></td>
+              <td>Tenant dashboard, API keys, GGR analytics, crypto top-up</td>
+              <td><span class="badge badge-emerald">Active</span></td>
+            </tr>
+            <tr>
+              <td><strong>REST &amp; GraphQL API</strong></td>
+              <td><a href="https://api.spingate-hub.com/health" target="_blank" rel="noopener" class="mono">https://api.spingate-hub.com</a></td>
+              <td>Game launch gateway, callback engine, Redis/Valkey locks</td>
+              <td><span class="badge badge-emerald">Operational</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand" style="font-size:14px;">
+        <span class="brand-mark" style="width:24px;height:24px;font-size:11px;">SG</span>
+        <span>SpinGate Hub</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.spingate-hub.com" target="_blank" rel="noopener">Website</a>
+        <a href="https://app.spingate-hub.com" target="_blank" rel="noopener">Operator Portal</a>
+        <a href="https://www.spingate-hub.com/docs" target="_blank" rel="noopener">API Docs</a>
+        <a href="https://api.spingate-hub.com/health" target="_blank" rel="noopener">API Health</a>
+        <a href="https://github.com/d30301469-ui/spingate-hub-pages" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div>&copy; 2026 SpinGate Hub. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const snippets = {
+      curl: `curl -X POST https://api.spingate-hub.com/api/v1/game/launch \\
+  -H "Content-Type: application/json" \\
+  -H "X-API-Key: sg_live_your_operator_api_key" \\
+  -d '{
+    "username": "player_1042",
+    "provider": "pragmatic",
+    "gameCode": "vs20olympgate",
+    "currency": "TRY",
+    "language": "tr",
+    "isDemo": false
+  }'`,
+      node: `const res = await fetch("https://api.spingate-hub.com/api/v1/game/launch", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-API-Key": process.env.SPINGATE_API_KEY,
+  },
+  body: JSON.stringify({
+    username: "player_1042",
+    provider: "pragmatic",
+    gameCode: "vs20olympgate",
+    currency: "TRY",
+    language: "tr",
+    isDemo: false,
+  }),
+});
+const { data } = await res.json();
+console.log("Launch URL:", data.gameUrl);`,
+      python: `import os, requests
+
+resp = requests.post(
+    "https://api.spingate-hub.com/api/v1/game/launch",
+    headers={"X-API-Key": os.environ["SPINGATE_API_KEY"]},
+    json={
+        "username": "player_1042",
+        "provider": "pragmatic",
+        "gameCode": "vs20olympgate",
+        "currency": "TRY",
+        "language": "tr",
+        "isDemo": False,
+    },
+    timeout=10,
+)
+print(resp.json()["data"]["gameUrl"])`,
+      php: `<?php
+$ch = curl_init("https://api.spingate-hub.com/api/v1/game/launch");
+curl_setopt_array($ch, [
+  CURLOPT_POST => true,
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_HTTPHEADER => [
+    "Content-Type: application/json",
+    "X-API-Key: " . getenv("SPINGATE_API_KEY"),
+  ],
+  CURLOPT_POSTFIELDS => json_encode([
+    "username" => "player_1042",
+    "provider" => "pragmatic",
+    "gameCode" => "vs20olympgate",
+    "currency" => "TRY",
+    "language" => "tr",
+    "isDemo" => false,
+  ]),
+]);
+$result = json_decode(curl_exec($ch), true);
+echo $result["data"]["gameUrl"];`
+    };
+
+    let activeLang = "curl";
+    const display = document.getElementById("codeDisplay");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function renderCode(lang) {
+      activeLang = lang;
+      display.textContent = snippets[lang];
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => renderCode(btn.dataset.lang));
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(snippets[activeLang]);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+      } catch {
+        copyBtn.textContent = "Failed";
+      }
+    });
+
+    renderCode("curl");
+  </script>
+</body>
+</html>
+
